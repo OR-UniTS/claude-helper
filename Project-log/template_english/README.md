@@ -12,6 +12,9 @@ Meant to be read and updated both by people and by a Claude session that does no
 | `notes.md` | Notes only: to-do list, pending ideas, agreed rules, useful paths | When an item is done or dropped, its outcome goes into `HISTORY.md` |
 | `history_tree.html` | Interactive tree of the history (browser tab: *Work tree*): central branch = accepted steps, side branches = discarded or superseded attempts; click = details | **Not edited**: it is generic |
 | `history_data.js` | Content of the tree: one row per step, nodes with the same id as the sections of `HISTORY.md` | Updated **together with** `HISTORY.md` |
+| `build_history.py` | Script (standard library only) that reads `HISTORY.md` and generates `history_md.js` and `HISTORY.html` | **Not edited**; run it again (`python3 build_history.py`) after every change to `HISTORY.md` |
+| `history_md.js` | The sections of `HISTORY.md` already in HTML, by id: shown by the tree's "Show details" button | **Generated** by `build_history.py`: not edited by hand |
+| `HISTORY.html` | The whole of `HISTORY.md` formatted, one anchor per section (`HISTORY.html#H4c`): the link at the bottom of a node's popup leads there | **Generated** by `build_history.py`: not edited by hand |
 
 Statuses: `acc` accepted · `run` running · `pen` pending · `dis` discarded · `sup` superseded (used, then replaced).
 
@@ -29,6 +32,7 @@ branches (`run`) carry the name of whoever is running the test (`who`), shown on
      step it refers to if discarded or superseded; `d` is a short summary in HTML;
    - if a previously accepted step is replaced, change its status to `sup` in both files (do not delete it);
    - update `STATUS.md` if the current state changes, and remove/tick the item in `notes.md`.
+   - run `python3 build_history.py` again after every change to `HISTORY.md` (it regenerates `history_md.js` and `HISTORY.html`).
 4. Do not put chronology or results in `notes.md`: they go into `HISTORY.md`.
 5. Check: open `history_tree.html` in the browser (works from disk, without a server).
 
